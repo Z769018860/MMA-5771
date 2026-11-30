@@ -680,13 +680,69 @@
       "StoryCutscene",
       "StoryChoicePage",
       "StoryShop",
-      "StoryArtifactSelect"
+      "StoryArtifactSelect",
+      "StoryAutoInBattle"
     ],
     "on_error": [
       "TimeoutExport"
     ],
     "focus": {
       "Node.Action.Succeeded": "剧情战斗监控：等待调查完成、复活弹窗或战后事件，最长 5 分钟。"
+    }
+  },
+  "StoryAutoInBattle": {
+    "recognition": "And",
+    "all_of": [
+      {
+        "recognition": "TemplateMatch",
+        "template": "auto_off_text.png",
+        "roi": [
+          25,
+          470,
+          85,
+          60
+        ],
+        "threshold": 0.72,
+        "method": 10001
+      },
+      {
+        "recognition": "ColorMatch",
+        "roi": [
+          42,
+          484,
+          54,
+          30
+        ],
+        "method": 4,
+        "lower": [
+          95,
+          95,
+          90
+        ],
+        "upper": [
+          255,
+          255,
+          255
+        ],
+        "count": 12,
+        "connected": false
+      }
+    ],
+    "box_index": 0,
+    "action": "Click",
+    "target": [
+      44,
+      486,
+      22,
+      20
+    ],
+    "post_delay": 900,
+    "next": [
+      "StoryAutoVerifyWait"
+    ],
+    "focus": {
+      "Node.Recognition.Succeeded": "战斗左下角 AUTO 仍是灰色（每场战斗都会重置）：补点一次，交给原有校验链。",
+      "Node.Action.Succeeded": "已在战斗监控中补点 AUTO。"
     }
   },
   "StoryReviveDecision": {

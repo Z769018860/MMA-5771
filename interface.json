@@ -3,9 +3,9 @@
   "name": "MorimensSyncRate",
   "label": "忘却前夜同调率循环助手",
   "title": "忘却前夜同调率循环助手（MaaFramework）",
-  "version": "2.16.1",
+  "version": "2.16.2",
   "github": "https://github.com/Z769018860/MMA-5771",
-  "description": "忘却前夜后台同调率循环与自动推剧情 Demo；事件选项优先于底层战斗信号，并增强多轮同调率结果页恢复。",
+  "description": "忘却前夜后台同调率循环与自动推剧情 Demo；事件选项优先于底层战斗信号，并增强多轮同调率结果页恢复；剧情战斗自动开启 AUTO。",
   "welcome": "同调率支持可选助战；自动推剧情 Demo 支持战斗、剧情跳过、选项、商店和造物三选一。UID 遮挡随助手自动开启。",
   "controller": [
     {
@@ -884,6 +884,7 @@
             "StoryChoicePage",
             "StoryShop",
             "StoryArtifactSelect",
+            "StoryAutoInBattle",
             "MA_RewardPopup",
             "MA_Map",
             "MA_StageList"
